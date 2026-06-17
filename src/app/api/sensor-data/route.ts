@@ -62,17 +62,17 @@ export async function POST(req: Request) {
       }
     ]);
 
-  await supabase
-  .from("api_logs")
-  .insert([
-    {
-      device_id,
-      event_type:
-        "SENSOR_WRITTING",
-      message:
-        "Escritura recibida"
-    }
-  ]);
+  const logResult = await supabase
+    .from("api_logs")
+    .insert([
+      {
+        device_id,
+        event_type: "SENSOR_WRITTING",
+        message: "Escritura recibida",
+      },
+    ]);
+
+  console.log("LOG RESULT:", logResult);
   if (error) {
     await supabase
       .from("api_logs")
@@ -99,7 +99,7 @@ export async function GET() {
     .order("created_at", { ascending: false })
     .limit(50);
 
-    
+
   if (error) {
     return NextResponse.json({ error }, { status: 500 });
   }
